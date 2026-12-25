@@ -35,6 +35,7 @@ class EventSerializer(serializers.ModelSerializer):
             "status",
             "created_at",
             "updated_at",
+            "checked_in_count",
         ]
 
         read_only_fields = [
@@ -92,6 +93,13 @@ class EventSerializer(serializers.ModelSerializer):
             })
 
         return attrs
+
+    checked_in_count = serializers.SerializerMethodField()
+
+    def get_checked_in_count(self, obj):
+        return obj.tickets.filter(
+            checked_in_at__isnull=False
+        ).count()
 
 class EventStaffSerializer(serializers.ModelSerializer):
 
