@@ -3,6 +3,7 @@ from django.middleware.csrf import get_token
 from django.utils.decorators import method_decorator
 from django.views.decorators.csrf import csrf_protect
 
+
 from rest_framework import status
 from rest_framework.decorators import api_view, permission_classes
 from rest_framework.permissions import AllowAny
@@ -72,7 +73,7 @@ class LoginView(APIView):
             "user": UserSerializer(user).data,
             "csrfToken": get_token(request)
         })
-        
+
 @api_view(["POST"])
 def logout_user(request):
 
