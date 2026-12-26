@@ -1,3 +1,4 @@
+import './event-actions.css'
 import { Ticket as TicketIcon, UserRound, ScanLine, CalendarDays, LockKeyhole, UserPlus } from 'lucide-react'
 import './public-events/roles.css'
 import PublicEvents, { EventCover } from './PublicEvents'
@@ -8,7 +9,15 @@ import Door from './Door'
 
 
 
+type EditableEvent = Show & {end_time?:string}
+function eatInput(value?:string){
+  if(!value)return ''
+  return new Date(Date.parse(value)+3*3600000).toISOString().slice(0,16)
+}
+
 export default function App() {
+  const [editing,setEditing]=useState<EditableEvent|null>(null)
+  const [confirmAction,setConfirmAction]=useState<{id:number;kind:'delete'|'unpublish'}|null>(null)
   const [user, setUser] = useState<User | null>(null)
   const [events, setEvents] = useState<Show[]>([])
   const [tickets, setTickets] = useState<Ticket[]>([])
@@ -59,6 +68,8 @@ export default function App() {
   }
 
   async function home(account: User | null) {
+    setConfirmAction(null)
+    setEditing(null)
     setUser(account)
     setTickets([])
     setEvents([])
@@ -81,6 +92,8 @@ export default function App() {
     setNotice('')
     setIssues({})
     setError('')
+    setConfirmAction(null)
+    if(next!=='edit')setEditing(null)
     setPage(next)
     window.scrollTo(0, 0)
   }
@@ -122,7 +135,7 @@ export default function App() {
         </div>
       </>}
     </nav>
-    <main className={!user ? "auth" : page === "create" ? "editor" : user.role === "staff" && page !== "history" ? "gate" : "catalog"}>
+    <main className={!user ? "auth" : (page === "create" || page === "edit") ? "editor" : user.role === "staff" && page !== "history" ? "gate" : "catalog"}>
       {error && <p role="alert">{error}</p>}
       {notice && <p role="status">{notice}</p>}
       {busy && page!=="checkout" && <p aria-live="polite">Loading…</p>}
@@ -173,25 +186,32 @@ export default function App() {
           {!tickets.length && <p>No tickets yet. Choose an event to get started.</p>}
           <Wallet tickets={tickets}/>
         </> :
-        page === 'create' && organizer ?
+        (page === 'create' || page === 'edit') && organizer ?
         <form key={page} className="panel" onSubmit={e => {
           e.preventDefault()
           const data = Object.fromEntries(new FormData(e.currentTarget))
           run(async () => {
-            await api('events/', {...data, start_time: data.start_time + ':00+03:00', end_time: data.end_time + ':00+03:00'})
-            setNotice('Draft saved.')
+            const payload:Record<string,unknown>={...data}
+            for(const key of ['start_time','end_time'] as const){
+              payload[key]=editing?.[key] && eatInput(editing[key])===data[key] ? editing[key] : data[key]+':00+03:00'
+            }
+            await api(editing ? 'events/'+editing.id+'/manage/edit/' : 'events/',payload)
+            setNotice(editing ? 'Changes saved.' : 'Draft saved.')
             await home(user)
           })
         }}>
-          <h1><CalendarDays size={23}/>Create event</h1>
-          <label>Title<input name="title" required {...field("title")} />{issue("title")}</label>
-          <label>Location<input name="location" required {...field("location")} />{issue("location")}</label>
-          <label>Description<textarea name="description" required {...field("description")} />{issue("description")}</label>
-          <label>Start (EAT)<input name="start_time" type="datetime-local" required {...field("start_time")} />{issue("start_time")}</label>
-          <label>End (EAT)<input name="end_time" type="datetime-local" required {...field("end_time")} />{issue("end_time")}</label>
-          <label>Price (ETB)<input name="ticket_price" type="number" min="0" step=".01" required {...field("ticket_price")} />{issue("ticket_price")}</label>
-          <label>Capacity<input name="capacity" type="number" min="1" required {...field("capacity")} />{issue("capacity")}</label>
-          <button>Save draft</button>
+          <h1><CalendarDays size={23}/> {editing?'Edit event':'Create event'}</h1>
+          <label>Title<input name="title" defaultValue={editing?.title} required {...field("title")} />{issue("title")}</label>
+          <label>Location<input name="location" defaultValue={editing?.location} required {...field("location")} />{issue("location")}</label>
+          <label>Description<textarea name="description" defaultValue={editing?.description} required {...field("description")} />{issue("description")}</label>
+          <label>Start (EAT)<input name="start_time" defaultValue={eatInput(editing?.start_time)} type="datetime-local" required {...field("start_time")} />{issue("start_time")}</label>
+          <label>End (EAT)<input name="end_time" defaultValue={eatInput(editing?.end_time)} type="datetime-local" required {...field("end_time")} />{issue("end_time")}</label>
+          <label>Price (ETB)<input name="ticket_price" defaultValue={editing?.ticket_price} type="number" min="0" step=".01" required {...field("ticket_price")} />{issue("ticket_price")}</label>
+          <label>Capacity<input name="capacity" defaultValue={editing?.capacity} type="number" min="1" required {...field("capacity")} />{issue("capacity")}</label>
+          <div className="edit-controls">
+            <button type="button" className="light" onClick={()=>go('events')}>Cancel</button>
+            <button>{editing?'Save changes':'Save draft'}</button>
+          </div>
         </form> :
         user?.role === 'staff' ? <div className="checkin"><div className="mark"><ScanLine /></div><Door key={events[0]?.id} events={events} staffId={user.id} /></div> :
         <>
@@ -211,11 +231,29 @@ export default function App() {
             </footer>
             {organizer ? <>
               <div className="counts"><span>{event.tickets_sold}/{event.capacity} sold</span><span>{event.checked_in_count} checked in</span></div>
-              {event.status === 'draft' && <button onClick={() => run(async () => {
-                await api('events/' + event.id + '/publish/', {})
-                setNotice('Event published.')
-                await home(user)
-              })}>Publish</button>}
+              <div className="event-actions">
+                {confirmAction?.id===event.id ? <>
+                  <p role="alert" className="confirm">{confirmAction.kind==='delete'
+                    ? 'Permanently delete “'+event.title+'” and its staff assignments?'
+                    : 'Hide “'+event.title+'” from attendees and return it to drafts?'}</p>
+                  <button onClick={()=>setConfirmAction(null)}>Cancel</button>
+                  <button className="danger" onClick={()=>run(async()=>{
+                    const result=await api<{detail:string}>('events/'+event.id+'/manage/'+confirmAction.kind+'/',{})
+                    setNotice(result.detail)
+                    await home(user)
+                  })}>{confirmAction.kind==='delete'?'Delete event':'Unpublish'}</button>
+                </> : <>
+                  <button onClick={()=>{setEditing(event);go('edit')}}>Edit</button>
+                  {event.status==='draft' ? <button className="publish" onClick={()=>run(async()=>{
+                    await api('events/'+event.id+'/publish/',{})
+                    setNotice('Event published.')
+                    await home(user)
+                  })}>Publish</button> :
+                  <button disabled={event.tickets_sold>0} onClick={()=>setConfirmAction({id:event.id,kind:'unpublish'})}>Unpublish</button>}
+                  <button className="danger" disabled={event.tickets_sold>0} onClick={()=>setConfirmAction({id:event.id,kind:'delete'})}>Delete</button>
+                  {event.tickets_sold>0 && <small>Tickets sold. Unpublish and delete are locked.</small>}
+                </>}
+              </div>
               <StaffPicker eventId={event.id} directory={directory} assign={staff => {
                 run(async () => {
                   await api('events/' + event.id + '/staff/', {staff})

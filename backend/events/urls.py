@@ -6,7 +6,12 @@ from . import views
 from django.urls import path as staff_path
 from .staff_options import staff_options
 
+from django.urls import path as action_path
+from .organizer_actions import OrganizerAction
+
 urlpatterns = [
+    action_path("<int:pk>/manage/<str:action>/", OrganizerAction.as_view(), name="organizer-action"),
+
     staff_path("staff-options/", staff_options, name="staff-options"),
 
     path(
