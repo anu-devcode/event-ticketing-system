@@ -1,0 +1,42 @@
+[
+  {
+    "title": "Addis Tech Summit",
+    "location": "Skylight Hotel",
+    "description": "Meet local engineers and hear how their teams build and scale software.",
+    "days_from_today": 7,
+    "start_eat": "09:00",
+    "duration_hours": 6,
+    "ticket_price": "500.00",
+    "capacity": 100
+  },
+  {
+    "title": "Jazz Evening",
+    "location": "Addis Ababa",
+    "description": "An evening of live Ethiopian jazz with a small ensemble.",
+    "days_from_today": 10,
+    "start_eat": "19:00",
+    "duration_hours": 2,
+    "ticket_price": "350.00",
+    "capacity": 60
+  },
+  {
+    "title": "Startup Meetup",
+    "location": "Bole",
+    "description": "Join founders for product demos and a discussion about finding early customers.",
+    "days_from_today": 13,
+    "start_eat": "17:30",
+    "duration_hours": 2,
+    "ticket_price": "200.00",
+    "capacity": 50
+  },
+  {
+    "title": "Digital Innovation Expo",
+    "location": "Addis Ababa",
+    "description": "Explore working prototypes and meet the teams behind them.",
+    "days_from_today": 16,
+    "start_eat": "10:00",
+    "duration_hours": 5,
+    "ticket_price": "750.00",
+    "capacity": 150
+  }
+]

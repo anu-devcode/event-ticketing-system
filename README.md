@@ -15,7 +15,7 @@ After editing .env, run these commands. Compose loads compose.override.yaml auto
 ```sh
 docker compose up -d --build
 docker compose exec backend python manage.py migrate
-docker compose exec backend python manage.py seed
+Get-Content -Raw .\frontend\src\mock\events.json | docker compose exec -T backend python manage.py shell -c "from load_demo import load; load()"
 docker compose exec backend python manage.py test -v 2
 ```
 
@@ -23,7 +23,7 @@ Open http://localhost:5173. New demo accounts share the local-only password `Tik
 
 - **demo_attendee** — buy one ticket for a sample event. Try simulated failure first, then success. Open My tickets for the QR and code.
 - **demo_staff** — select the same assigned event. Scan the QR with camera permission on localhost or paste the code. Submit twice to see the refusal.
-- **demo_organizer** — open My events for sales and entry counts. For a new event, save a draft, publish and assign the numeric ID shown on the staff screen.
+- **demo_organizer** — open My events for sales and entry counts. For a new event, save a draft, publish and choose a door staff member by name and click Assign staff.
 
 ## Decisions
 
@@ -33,7 +33,7 @@ Open http://localhost:5173. New demo accounts share the local-only password `Tik
 
 ## Limits
 
-Local development servers only. No real charges, refunds, offline scanning or automated camera tests. The first valid scan wins if someone shares a QR. Refresh My events for updated counts. Staff assignment requires a numeric ID.
+Local development servers only. No real charges, refunds, offline scanning or automated camera tests. The first valid scan wins if someone shares a QR. Refresh My events for updated counts. Organizers select active door staff by name from a shared pool. Existing assignments are excluded per event. Schedule conflicts are not checked.
 
 ## First week, in priority order
 
@@ -48,3 +48,5 @@ Local development servers only. No real charges, refunds, offline scanning or au
 2. Add organization membership, staff revocation and audit history for accountable access across venues.
 3. Load-test peak demand, tune queries and add monitoring to keep checkout and entry responsive.
 4. Add refunds and ticket revocation to handle cancellations without admitting invalid tickets.
+
+Demo events come from frontend/src/mock/events.json. Import them into Django so purchases and check-ins use the same database. Re-running skips existing event titles for demo_organizer. New events are assigned to demo_staff. Dates are relative to the import date in Addis Ababa.

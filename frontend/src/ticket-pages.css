@@ -1,0 +1,54 @@
+.discover.workspace nav .tabs button:hover,.discover nav>button[aria-current]:hover {
+  background:transparent; color:#204fce; filter:none
+}
+.discover.workspace nav .tabs button:not([aria-current]):hover {box-shadow:inset 0 -2px #bdd0ff}
+.discover.workspace .tabs button {transition:color .18s,box-shadow .18s}
+.workspace main p[role="alert"],.discover main>p[role="alert"],.workspace main p[role="status"] {
+  display:flex; gap:10px; align-items:center; border-radius:9px; padding:13px 16px;
+  border:1px solid #ffd1cc; background:#fff5f4; color:#9d2c26; font:490 13px/1.5 TiketInter,Arial,sans-serif
+}
+.workspace main p[role="status"] {border-color:#bde9d6;background:#f1fcf6;color:#10704b}
+.discover p[role="alert"]::before,.workspace p[role="status"]::before {
+  content:'!'; flex:none; display:grid; place-items:center; width:17px;height:17px;border:1.5px solid currentColor;border-radius:50%;font-weight:650
+}
+.workspace p[role="status"]::before {content:'✓'}
+.workspace .panel [aria-invalid=true] {border-color:#d45048;outline-color:#fee5e3}
+.workspace .panel .issue {display:block; margin-top:6px; padding:0; color:#b2312b; font-size:12px; line-height:1.5; background:none;font-weight:460}
+.workspace .pair,.workspace .pager {display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.workspace .pair b,.workspace .pager {font-size:13px;font-weight:530}
+.workspace .qr code {user-select:all}
+.workspace .qr button,.workspace .history button {width:auto; margin:0; min-height:40px;font-size:13px}
+.workspace .pager {gap:18px}
+.workspace .pager button {width:40px; padding:0; background:#f3f5fa;color:#254fc7}
+.workspace .pager button:enabled:hover {color:white}
+.workspace .catalog article>button.buy {background:#2554d6;margin:15px 18px 18px}
+.workspace .catalog article>button.sold {margin-bottom:18px}
+.workspace .history {max-width:780px;margin:auto}
+.workspace .history h1,.workspace .history h2 {margin:0}
+.workspace .history .hint {margin:10px 0 20px}
+.workspace .history article {margin-top:14px}
+.workspace .history article .pair {padding:15px 18px}
+.workspace .history article .pair+.pair {border-top:1px solid #eee}
+.workspace .history time {color:#575f72;font-size:13px}
+.workspace .history b {color:#2554d6}
+.workspace .checkout,.workspace .shimmer {max-width:470px;margin:auto}
+.workspace .checkout h2 {font-size:15px;font-weight:590}
+.workspace .order {background:#f6f7fa;border-radius:10px;margin-bottom:24px;padding:17px}
+.workspace .order p,.workspace .result p {margin:4px 0;color:#535960;font-size:13px}
+.workspace .order .pair {margin-top:14px;border-top:1px solid #dfe2eb;padding-top:13px}
+.workspace .order b {font-size:16px}
+.workspace .checkout label {display:flex;align-items:center;gap:10px;margin-top:10px}
+.workspace .checkout .method {border:1px solid #dedfe5;padding:14px;border-radius:9px;cursor:pointer}
+.workspace .checkout .method:has(:checked){background:#f3f6ff;border-color:#2554d6;color:#2049b6}
+.workspace .checkout input {display:inline-block;width:17px;height:17px;min-height:0;accent-color:#2554d6;margin:0;padding:0}
+.workspace .method input {margin-left:auto}
+.workspace .checkout .decline {margin-top:20px;color:#565e70;font-weight:430}
+.workspace .result {text-align:center}
+.workspace .result h1 {margin:12px 0;justify-content:center;font-size:22px}
+.workspace .result.ok svg {color:#108358}
+.workspace .result.bad svg {color:#c23b36}
+.shimmer div {height:50px;margin-bottom:14px;border-radius:8px;background:linear-gradient(100deg,#eff1f6 30%,#fafbfc 48%,#eff1f6 65%);background-size:240% 100%}
+.shimmer div:first-child {width:52%;height:26px}
+.shimmer div:nth-child(2) {height:145px}
+@media(prefers-reduced-motion:no-preference){.shimmer div {animation:sweep 1.2s linear infinite}}
+@keyframes sweep {from{background-position:100%}to{background-position:0}}

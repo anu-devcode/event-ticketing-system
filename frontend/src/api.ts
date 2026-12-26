@@ -5,6 +5,7 @@ export type Show = {
   capacity: number; tickets_sold: number; checked_in_count: number
 }
 export type Ticket = {
+  event: number
   id: number; event_title: string; location: string; start_time: string
   code: string; checked_in_at: string | null
 }
