@@ -1,0 +1,10 @@
+.workspace .event-actions { display:flex; gap:7px; flex-wrap:wrap; margin:14px 16px 0 }
+.workspace .event-actions button { margin:0; flex:1; width:auto; font-size:13px; padding:8px 10px; min-height:42px; background:#f2f4f8; color:#253147 }
+.workspace .event-actions button:enabled:hover { background:#e7ebf1 }
+.workspace .event-actions .publish { background:#2554d6; color:#fff }
+.workspace .event-actions .publish:enabled:hover { background:#193eab }
+.workspace .event-actions .danger,.workspace .event-actions .danger:enabled:hover { color:#ac282b; background:#fff0ef }
+.workspace .event-actions small { font:400 12px/1.45 TiketInter,Arial,sans-serif; letter-spacing:0; color:#646c79; flex-basis:100% }
+.workspace .event-actions .confirm { flex-basis:100%; margin:0; font-size:13px; overflow-wrap:anywhere }
+.workspace .editor .panel .edit-controls { grid-column:1/-1; display:flex; gap:12px }
+.workspace .editor .panel .edit-controls button { margin:0 }
