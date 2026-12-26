@@ -3,7 +3,11 @@ from django.urls import path
 from . import views
 
 
+from django.urls import path as staff_path
+from .staff_options import staff_options
+
 urlpatterns = [
+    staff_path("staff-options/", staff_options, name="staff-options"),
 
     path(
         "",

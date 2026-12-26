@@ -34,6 +34,11 @@ class Ticket(models.Model):
         auto_now_add=True
     )
 
+    checked_in_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.SET_NULL,
+        related_name="approved_tickets", null=True, blank=True, editable=False
+    )
+
     checked_in_at = models.DateTimeField(
         null=True,
         blank=True

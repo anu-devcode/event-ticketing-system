@@ -1,0 +1,128 @@
+@font-face {
+  font-family: TiketInter;
+  src: url('./inter.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+.discover {
+  min-height:100vh;
+  --edge:max(clamp(16px,5vw,76px), (100% - 1294px)/2);
+  background:#f7f7f7;
+  color:#191919;
+  font:400 14px/1.45 TiketInter, Arial, sans-serif;
+  letter-spacing:-.015em;
+}
+.discover nav {
+  position:sticky; top:0; z-index:5; max-width:none;
+  display:flex; flex-wrap:nowrap; gap:clamp(22px,4vw,56px);
+  padding:0 var(--edge); min-height:72px; background:white;
+  border-bottom:1px solid #e7e7e7;
+}
+.discover nav strong { flex:none; margin:0 }
+.discover article { background:white; border-radius:9px; border:0 }
+.discover strong,.discover button,.discover footer {
+  display:flex; align-items:center; gap:8px;
+}
+.discover strong { font-size:24px; font-weight:610; letter-spacing:-1px; color:#202020 }
+.discover strong i { display:grid; place-items:center; width:38px; height:38px; background:#232323; color:white; border-radius:50% }
+.discover svg { margin:0; flex:none; stroke-width:1.55 }
+.discover button {
+  width:auto; margin:0; justify-content:center; padding:9px 18px;
+  background:#f9f9f9; color:#171717; font:inherit; border-radius:6px; letter-spacing:inherit;
+}
+.discover nav button { flex:none; font-size:14px; font-weight:510; min-height:44px }
+.discover nav button[aria-current] {
+  align-self:stretch; padding:0 3px; border-radius:0; background:transparent;
+  color:#2554d6; box-shadow:inset 0 -3px #2554d6;
+}
+.discover .account-actions { margin-left:auto; display:flex; align-items:center; gap:10px }
+.discover .account-actions button:first-child { padding:0 12px; background:transparent }
+.discover .account-actions button:first-child:hover { background:#f4f5f7 }
+.discover nav button:last-child { padding:0 17px; color:white; background:#202124; border-radius:9px }
+.discover nav button:last-child:hover { background:#383a40 }
+.discover button:hover { background:#eee; filter:none }
+.discover button:disabled { cursor:default }
+.discover main { max-width:none; padding:28px var(--edge) 48px }
+.discover section { grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px }
+.discover article { padding:0 }
+.discover .cover {
+  position:relative; isolation:isolate; min-height:165px; padding:15px 18px;
+  display:flex; flex-direction:column; justify-content:space-between; gap:32px;
+  background:#222; color:white;
+}
+.discover .cover img,.discover .cover::after {
+  position:absolute; inset:0; width:100%; height:100%; z-index:-1;
+}
+.discover .cover img { object-fit:cover; }
+.discover .cover { overflow:hidden }
+@media(prefers-reduced-motion:no-preference) {
+  .discover .cover img { transition:transform .55s cubic-bezier(.22,.61,.36,1) }
+  .discover article:focus-within img { transform:scale(1.04) }
+  @media(hover:hover) {
+    .discover article:hover img { transform:scale(1.04) }
+  }
+  @media(hover:none) {
+    .discover .cover img { animation:tiketReveal .85s ease-out }
+  }
+}
+@keyframes tiketReveal { from { transform:scale(1.04) } to { transform:scale(1) } }
+.discover .cover::after { content:''; background:linear-gradient(#0002,transparent 32%,#0009 68%,#000d) }
+.discover .summary { display:flex; align-items:center; justify-content:space-between; gap:8px }
+.discover .summary span { background:#101010bb; border-radius:5px; padding:5px 9px; font-size:11.5px }
+.discover .details time,.discover .details span { display:flex; gap:7px; align-items:center; font-size:13px; font-weight:500 }
+.discover .details svg { width:15px; height:15px }
+.discover .details time svg:last-child { margin-left:10px }
+.discover .details span { margin-top:6px }
+.discover .listing { padding:17px 18px 20px; flex:1 }
+.discover h2 { font-size:15px; font-weight:510; letter-spacing:-.02em; line-height:1.35; margin:0 0 6px }
+.discover .listing p { margin:0; color:#686868; font-size:13px; line-height:1.55 }
+.discover footer { border-top:1px solid #ededed; font-weight:500; justify-content:space-between; padding:12px 18px }
+.discover footer small { display:block; color:#686868; font-size:12px; letter-spacing:0; font-weight:400 }
+.discover footer button { min-width:110px; font-size:13px; min-height:40px }
+.discover .buy { background:#2554d6; color:white }
+.discover .buy:hover { background:#193eab }
+.discover .sold:disabled { background:#ffebec; color:#b42326; opacity:1 }
+.discover main>p { background:white; padding:18px; font-weight:400 }
+@media(max-width:1260px) {
+  .discover { --edge:4vw }
+  .discover section { gap:14px }
+
+}
+@media(max-width:1120px) { .discover section { grid-template-columns:repeat(2,minmax(0,1fr)) } }
+@media(max-width:900px) {
+  .discover { --edge:clamp(12px,4vw,24px) }
+  .discover nav { min-height:64px; gap:clamp(16px,6vw,32px) }
+  .discover nav strong { font-size:20px; gap:6px }
+  .discover strong i { width:30px; height:30px }
+  .discover nav button { font-size:13px }
+  .discover nav button:last-child { padding:0 12px; gap:6px }
+  .discover main { padding-top:16px }
+
+  .discover footer button { min-height:44px }
+  .discover .cover,.discover footer,.discover .listing { padding-inline:14px }
+}
+
+@media(min-width:620px) and (max-width:900px) {
+  .discover { --edge:clamp(16px,3vw,24px) }
+  .discover main { padding-top:20px }
+  .discover section { gap:16px }
+  .discover .cover { min-height:clamp(146px,22vw,172px) }
+  .discover .listing { padding-block:14px 16px }
+  .discover footer button { padding-inline:12px }
+}
+@media(width < 620px) {
+  .discover section { grid-template-columns:1fr }
+}
+@media(max-width:480px) {
+  .discover nav { gap:clamp(8px,3vw,14px) }
+  .discover .account-actions { gap:5px }
+  .discover .account-actions button:first-child { padding:0 7px }
+  .discover .account-actions svg { display:none }
+  .discover nav button:last-child { padding:0 10px }
+}
+@media(max-width:359px) {
+  .discover nav strong { font-size:17px; gap:4px }
+  .discover strong i { width:25px; height:25px }
+  .discover nav button { font-size:12px }
+  .discover nav button:last-child { padding:0 8px }
+}

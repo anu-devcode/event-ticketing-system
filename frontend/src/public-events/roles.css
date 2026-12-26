@@ -1,0 +1,95 @@
+
+.discover.workspace nav .tabs,.workspace .identity { display:flex; align-items:center; gap:22px; min-width:0 }
+.workspace nav .tabs { align-self:stretch }
+.discover.workspace nav .tabs button,.discover.workspace nav .back-events {
+  padding:0 3px; background:none; color:#52565e; border-radius:0; align-self:stretch
+}
+.discover.workspace nav .tabs button[aria-current],.discover.workspace nav .tabs button:hover,.discover.workspace nav .back-events:hover { color:#2554d6 }
+.workspace .identity { margin-left:auto; gap:16px }
+.workspace .identity span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:#52565e; font-size:13px }
+.workspace main { --panel:450px }
+.workspace main.editor { --panel:680px }
+.workspace main.gate { --panel:500px }
+.workspace main.catalog { --panel:100% }
+.workspace fieldset { width:100%; max-width:var(--panel); margin:auto }
+.workspace main.auth,.workspace main.gate { padding-top:clamp(28px,8vh,88px) }
+.workspace main h1 { display:flex; align-items:center; gap:10px; font:620 25px/1.25 TiketInter,Arial,sans-serif; letter-spacing:-.04em; margin:0 0 20px }
+.workspace main h1 svg { color:#2554d6 }
+.workspace .panel,.workspace .checkin,.workspace .pass,.workspace .catalog article {
+  background:white; border:1px solid #e8e9ec; border-radius:12px; box-shadow:0 2px 5px #10182804
+}
+.workspace .panel,.workspace .checkin { padding:clamp(20px,4vw,34px) }
+.workspace .checkin .panel { padding:0; border:0; box-shadow:none }
+.workspace .mark { display:grid; place-items:center; width:44px; height:44px; margin-bottom:20px; background:#edf3ff; color:#2554d6; border-radius:12px }
+.workspace .hint { color:#686868; margin:-11px 0 24px }
+.workspace main label { display:block; margin:16px 0 0; font-size:13px; font-weight:510; min-width:0 }
+.workspace :is(input,textarea,select) {
+  appearance:auto; display:block; width:100%; min-width:0; max-width:100%; min-height:44px; background:white;
+  font:400 14px/1.4 TiketInter,Arial,sans-serif; margin:7px 0 0; padding:10px 12px; border:1px solid #d9dce2; border-radius:7px; color:#202124
+}
+.workspace textarea { min-height:92px; resize:vertical }
+.workspace :is(input,textarea,select):focus,.workspace button:focus-visible { outline:3px solid #2554d626; border-color:#2554d6; outline-offset:1px }
+.workspace main button {
+  min-height:44px; width:100%; background:#2554d6; color:white; font-size:14px; font-weight:530; margin-top:20px; border-radius:8px
+}
+.workspace main button:enabled:hover { background:#193eab }
+.workspace main button:disabled { opacity:.55 }
+.workspace main button.light { margin-top:10px; color:#2554d6; background:#eff4ff }
+.workspace main button.light:enabled:hover { background:#e3ebff }
+.workspace main p:is([role], [aria-live]),.workspace main fieldset>p {
+  width:100%; max-width:var(--panel); margin:0 auto 16px; padding:14px 16px; border-radius:8px;
+  background:white; color:#52565e; font-weight:480; overflow-wrap:anywhere
+}
+.workspace main p[role="status"] { background:#e6f7ef; color:#126847 }
+.workspace main p[role="alert"] { background:#ffebec; color:#b42326 }
+.workspace .gate p[role] { margin:16px 0 0 }
+.workspace .gate small { display:block; margin-bottom:6px; letter-spacing:.06em; color:#626977; font-size:11px; font-weight:550 }
+.workspace .gate form { margin-top:22px; padding-top:3px; border-top:1px solid #eceef1 }
+.workspace .gate #reader { overflow:hidden; border-radius:10px }
+.workspace .gate #reader:not(:empty) { margin-top:16px }
+.workspace .editor form { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px }
+.workspace .editor :is(h1,label,button) { margin:0 }
+.workspace .editor :is(h1,button,label:has(textarea)) { grid-column:1/-1 }
+.workspace .editor button { margin-top:4px }
+.workspace .catalog .summary span:last-child { text-transform:capitalize }
+.workspace .catalog .listing { padding-bottom:16px }
+.workspace .catalog footer { padding:14px 18px 0 }
+.workspace .catalog footer small { font-size:13px }
+.workspace .catalog article form { display:flex; align-items:flex-end; gap:12px; padding:14px 18px 18px }
+.workspace .catalog article form label { flex:1; margin:0; font-size:12px; color:#535960 }
+.workspace .catalog article form button { width:auto; flex:none; margin:0; padding:8px 14px; font-size:13px }
+.workspace .catalog article>button { margin:14px 18px 0; width:auto; background:#202124 }
+.workspace .catalog .counts { display:flex; justify-content:space-between; gap:8px; padding:7px 18px 0; font-size:13px; color:#535960 }
+.workspace .pass-info { padding:20px; flex:1 }
+.workspace .pass-info h2 { margin:14px 0 10px; font-weight:570; font-size:17px }
+.workspace .pass-info p { display:flex; align-items:center; margin:6px 0 0; gap:8px; color:#535960; font-size:13px }
+.workspace .pass-info span { display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:520; border-radius:6px; padding:5px 9px }
+.workspace .ready { background:#edf3ff; color:#204dc4 }
+.workspace .used { background:#e6f7ef; color:#126847 }
+.workspace .qr { display:grid; justify-items:center; gap:8px; padding:14px 12px 22px; border-top:1px dashed #d8dce3 }
+.workspace .qr svg { background:white; padding:0; border-radius:0; height:auto }
+.workspace .qr code { color:#535960; max-width:100%; font-size:12px; overflow-wrap:anywhere }
+@media(max-width:900px) {
+  .workspace main :is(input,select,textarea) { font-size:16px }
+  .workspace .catalog article form { padding:12px 13px 16px; gap:8px }
+  .workspace .catalog article form button { padding-inline:10px }
+  .workspace .catalog footer,.workspace .catalog .counts { padding-inline:13px }
+  .workspace .catalog article>button { margin-inline:13px }
+  .workspace .catalog article form select { padding-inline:7px }
+}
+@media(max-width:680px) {
+  .discover.workspace nav:has(.tabs) { flex-wrap:wrap; gap:0 12px; padding-top:10px }
+  .discover.workspace nav .tabs { order:3; width:100%; gap:20px; margin-top:4px }
+  .workspace .identity { gap:8px; max-width:calc(100% - 100px) }
+  .workspace .identity span { font-size:12px }
+  .workspace main.editor form { grid-template-columns:minmax(0,1fr); gap:14px }
+  .workspace main h1 { font-size:22px }
+}
+@media(max-width:359px), (min-width:620px) and (max-width:695px) {
+  .workspace .catalog article form { flex-direction:column; align-items:stretch }
+  .workspace .catalog article form button { width:100% }
+}
+
+.workspace .staff-picker p { margin:12px 18px; font-size:13px; color:#535960; overflow-wrap:anywhere }
+.workspace .staff-picker p + form { padding-top:0 }
+.workspace .staff-picker select { text-overflow:ellipsis }

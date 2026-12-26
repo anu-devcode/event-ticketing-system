@@ -134,9 +134,34 @@ class CheckInView(APIView):
             )
 
         ticket.checked_in_at = timezone.now()
-        ticket.save(update_fields=["checked_in_at"])
+        ticket.checked_in_by = request.user
+        ticket.save(update_fields=["checked_in_at", "checked_in_by"])
 
         return Response({
             "detail": "Entry approved.",
             "checked_in_at": ticket.checked_in_at
         })
+
+
+class MyCheckInsView(APIView):
+    permission_classes = [IsDoorStaff]
+
+    def get(self, request):
+        assigned = EventStaff.objects.filter(staff=request.user).values("event_id")
+        rows = Ticket.objects.filter(
+            checked_in_by=request.user,
+            checked_in_at__isnull=False,
+            event_id__in=assigned,
+        ).order_by("-checked_in_at", "-pk").values(
+            "event_id", "event__title", "attendee__username", "checked_in_at"
+        )
+        response = Response([
+            {
+                "event_id": row["event_id"],
+                "title": row["event__title"],
+                "username": row["attendee__username"],
+                "checked_in_at": row["checked_in_at"],
+            } for row in rows
+        ])
+        response["Cache-Control"] = "private, no-store"
+        return response
