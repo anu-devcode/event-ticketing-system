@@ -21,6 +21,7 @@ INSTALLED_APPS = [
     'rest_framework',
     'accounts.apps.AccountsConfig',
     'events.apps.EventsConfig',
+    'tickets.apps.TicketsConfig',
 ]
 
 MIDDLEWARE = [
